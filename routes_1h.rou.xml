@@ -1,0 +1,22 @@
+<routes>
+    <vType id="car" vClass="passenger" length="4.5" maxSpeed="13.89"/>
+
+    <!-- 随机到达：probability = 每秒出发一辆的概率，0.111 约等于每小时 400 辆 -->
+    <flow id="car_WE" type="car" begin="0" end="3600" probability="0.111" from="W2C" to="C2E"/>
+    <flow id="car_EW" type="car" begin="0" end="3600" probability="0.111" from="E2C" to="C2W"/>
+    <flow id="car_NS" type="car" begin="0" end="3600" probability="0.083" from="N2C" to="C2S"/>
+    <flow id="car_SN" type="car" begin="0" end="3600" probability="0.083" from="S2C" to="C2N"/>
+    <flow id="car_WS" type="car" begin="0" end="3600" probability="0.056" from="W2C" to="C2S"/>
+    <flow id="car_EN" type="car" begin="0" end="3600" probability="0.056" from="E2C" to="C2N"/>
+
+    <!-- 行人：0.111 约等于每小时 400 人 -->
+    <personFlow id="ped_NS" begin="0" end="3600" probability="0.111">
+        <walk from="N2C" to="C2S"/>
+    </personFlow>
+    <personFlow id="ped_WE" begin="0" end="3600" probability="0.111">
+        <walk from="W2C" to="C2E"/>
+    </personFlow>
+    <personFlow id="ped_EW" begin="0" end="3600" probability="0.056">
+        <walk from="E2C" to="C2W"/>
+    </personFlow>
+</routes>

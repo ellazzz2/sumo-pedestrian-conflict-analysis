@@ -1,0 +1,19 @@
+<additional>
+    <!-- 方案 B：行人提前放行（Leading Pedestrian Interval, LPI）
+         信号状态字符串共 20 位：
+           第 0-15 位 = 车辆转向（北、东、南、西进口各 4 位）
+           第 16-19 位 = 4 条人行横道
+         G/g = 绿灯，y = 黄灯，r = 红灯
+         与原方案相比：每个绿灯开始前，先给行人 5 秒绿灯，车辆全部红灯；
+         周期仍为 90 秒，保证公平对比。 -->
+    <tlLogic id="C" type="static" programID="lpi" offset="0">
+        <phase duration="5"  state="rrrrrrrrrrrrrrrrrGrG"/>  <!-- 行人先走（南北向车流对应的人行横道） -->
+        <phase duration="32" state="gGggrrrrgGggrrrrrGrG"/>  <!-- 南北向车辆 + 行人 -->
+        <phase duration="5"  state="gGggrrrrgGggrrrrrrrr"/>  <!-- 行人红灯，车辆继续 -->
+        <phase duration="3"  state="yyyyrrrryyyyrrrrrrrr"/>  <!-- 黄灯 -->
+        <phase duration="5"  state="rrrrrrrrrrrrrrrrGrGr"/>  <!-- 行人先走（东西向车流对应的人行横道） -->
+        <phase duration="32" state="rrrrgGggrrrrgGggGrGr"/>  <!-- 东西向车辆 + 行人 -->
+        <phase duration="5"  state="rrrrgGggrrrrgGggrrrr"/>
+        <phase duration="3"  state="rrrryyyyrrrryyyyrrrr"/>
+    </tlLogic>
+</additional>
